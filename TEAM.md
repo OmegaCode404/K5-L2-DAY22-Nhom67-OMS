@@ -3,7 +3,7 @@
 ## Thông tin nhóm
 
 - Tên nhóm
-- Level và ca
+- Level và ca: L2, class-a
 - Mã gói đề
 - URL fork
 
@@ -12,7 +12,7 @@
 | STT | Họ tên | MSSV | Vai trò và phần việc |
 |---:|---|---|---|
 | 1 | | | |
-| 2 | | | |
+| 2 | Vũ Minh Châu | 2A202603102 | Người B — Gán OMS (`w06`–`w10`), gán Pose 17 (`w08`, `w09`, `w13`, `w20`), phối hợp review và sửa theo kết luận QC |
 | 3 | | | |
 | 4 | | | |
 | 5 | | | |
