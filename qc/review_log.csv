@@ -1,4 +1,6 @@
 image,issue,status,reason,reviewer
+d22_wa04.jpg,A_Pose.xml có skeleton person S3 7fceb871ac636a18-p1 nhưng A_OMS.xml chỉ có child_seat S3 và thiếu box person,open,Bắt buộc bổ sung box person S3 vào exports/after/oms.xml để khớp skeleton bản cuối,Phạm Công Bằng
+d22_wa05.jpg,Manifest yêu cầu pose_required=true nhưng A_OMS.xml chỉ có item S3 và A_Pose.xml chưa có skeleton,open,Mở ảnh gốc wa05 kiểm tra xem có người ngồi bị sót hay chỉ có item để bổ sung nếu thiếu,Phạm Công Bằng
 d22_wa08.jpg,R_PENDING box person S3 2e0451039b057f52-b1 bật can_review,confirmed,Trẻ ngồi child_seat tại S3 nên cả B và D đều gán child và bật can_review,Phạm Công Bằng
 d22_wa08.jpg,Pose S3 2e0451039b057f52-p2 lệch điểm ID 1 giữa B occluded và D visible,confirmed,Kiểm lại ảnh gốc để chốt trạng thái điểm mũi ở bản after,Phạm Công Bằng
 d22_wa09.jpg,R_SCOPE pose S5 bfbfd55b1e3ce714-p1 chỉ có 4 điểm visible nhưng có ID 5,confirmed,Ca UNCERTAIN_SCOPE hợp lệ theo guideline nên giữ nguyên skeleton và box OMS,Phạm Công Bằng

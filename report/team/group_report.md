@@ -6,13 +6,15 @@ Nhóm làm bài gói ca sáng `class-a`, 20 ảnh `wa01` đến `wa20`, kích th
 
 ## Before/after và ca khó
 
-Kiểm tra sơ bộ các phần đã nộp trước của nhóm đều đạt `0 ERROR`:
-- Châu làm `wa06`–`wa10` OMS và pose `wa08`, `wa09`: 8 box, 5 pose, 2 cảnh báo `REVIEW`.
-- Đạt làm `wa11`–`wa20` OMS: 23 box, 5 cảnh báo `R_PENDING`.
-- Vinh gán độc lập `wa08`, `wa11`, `wa13`, `wa15`, `wa17` OMS và `wa08`, `wa13`, `wa20` pose: 14 box, 4 pose, 4 cảnh báo `R_PENDING`.
-- Phần của Người A từ `wa01` đến `wa05` đang chờ bổ sung để gộp đủ 20 ảnh.
+Kiểm tra sơ bộ các phần đã nộp của nhóm đều đạt `0 ERROR`:
+- Hùng làm `wa01`–`wa05` OMS và pose `wa01`, `wa03`, `wa04`, `wa05`: 6 box, 4 pose, `0 ERROR`, `0 REVIEW`.
+- Châu làm `wa06`–`wa10` OMS và pose `wa08`, `wa09`, `wa13`, `wa20`: 8 box, 5 pose, `0 ERROR`, 2 cảnh báo `REVIEW`.
+- Đạt làm `wa11`–`wa20` OMS: 23 box, `0 ERROR`, 5 cảnh báo `R_PENDING`.
+- Vinh gán độc lập `wa08`, `wa11`, `wa13`, `wa15`, `wa17` OMS và `wa08`, `wa13`, `wa20` pose: 14 box, 4 pose, `0 ERROR`, 4 cảnh báo `R_PENDING`.
 
-Đối chiếu lượt 1 của Châu, Đạt với bản độc lập của Vinh trên 5 ảnh OMS trùng nhau cho IoU từ 0.844 đến 1.000, khớp số lượng box và lớp nhãn. Các điểm cần chốt sang bản `after`:
+Đối chiếu lượt 1 với bản độc lập của Vinh trên 5 ảnh OMS trùng nhau cho IoU từ 0.844 đến 1.000, khớp số lượng box và lớp nhãn. Các điểm cần chốt sang bản `after`:
+- Ảnh `wa04`: `A_Pose.xml` đã có skeleton `7fceb871ac636a18-p1` ở `S3` nhưng `A_OMS.xml` mới có `child_seat` và thiếu box `person` ở `S3`, cần bổ sung box `person` vào bản cuối.
+- Ảnh `wa05`: manifest đánh dấu `pose_required=true` nhưng `A_OMS.xml` chỉ có `item` ở `S3` và `A_Pose.xml` trống pose, cần mở ảnh gốc kiểm tra lại.
 - Ảnh `wa17`: box `1de5b86e08166adf-b3` bên bản Đạt đang để `age=adult` dù ngồi trong `child_seat` ở `S3` và đã bật `can_review`. Bản Vinh gán `child`, nên sửa thành `child` ở bản cuối.
 - Ảnh `wa13`: bản Đạt để `belt=not_fastened` cho trẻ ở `S3`, bản Vinh để `unknown` do vùng tối. Nhóm kiểm lại ảnh gốc để thống nhất một nhãn.
 - Ảnh `wa13` và `wa20` phần pose: `B_pose.xml` đang thiếu skeleton của 2 ảnh này, trong khi bản Vinh đã có đủ. Riêng `wa20` cần xem lại ảnh gốc vì bản OMS của Đạt gán người ở `S3` còn pose của Vinh ghi `S5`.
@@ -24,7 +26,7 @@ Ca pose chưa đủ scope: ảnh `wa09` có skeleton `bfbfd55b1e3ce714-p1` ở `
 
 Phiếu QC nằm ở [qc/qc_form.csv](../../qc/qc_form.csv) và log xử lý nằm ở [qc/review_log.csv](../../qc/review_log.csv).
 
-Trạng thái hiện tại tạm thời là **Hold** vì còn thiếu phần `wa01`–`wa05` của Người A và cần sửa lỗi tuổi ở `wa17`, bổ sung pose `wa13`, `wa20`. Sau khi gộp đủ 20 ảnh OMS, 8 ảnh Pose và chạy `oms_lab check` bản `after` đạt `0 ERROR`, nhóm đề xuất **Release**.
+Trạng thái hiện tại tạm thời là **Hold** vì cần bổ sung box `person` ở `wa04`, kiểm tra lại `wa05`, sửa lỗi tuổi ở `wa17`, bổ sung pose `wa13`, `wa20` và gộp thành 4 tệp XML chuẩn ở `exports/before/` và `exports/after/`. Sau khi sửa xong các mục trên và chạy `oms_lab check` bản `after` đạt `0 ERROR`, nhóm đề xuất **Release**.
 
 ## Phân công và lệnh chạy lại
 

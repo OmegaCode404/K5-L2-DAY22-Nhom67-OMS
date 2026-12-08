@@ -11,7 +11,7 @@
 
 | STT | Họ tên | MSSV | Vai trò và phần việc |
 |---:|---|---|---|
-| 1 | | | Người A — Gán OMS (`w01`–`w05`), gán Pose 17 (`w01`, `w03`, `w04`, `w05`) |
+| 1 | Chu Việt Hùng | 2A202603203 | Người A — Gán OMS (`w01`–`w05`), gán Pose 17 (`w01`, `w03`, `w04`, `w05`) |
 | 2 | Vũ Minh Châu | 2A202603102 | Người B — Gán OMS (`w06`–`w10`), gán Pose 17 (`w08`, `w09`, `w13`, `w20`), phối hợp review và sửa theo kết luận QC |
 | 3 | Bùi Công Đạt | 2A202603068 | Người C — Sửa OMS từ `work_noisy.xml` (`w11`–`w20`), phối hợp đối chiếu và chỉnh sửa theo QC |
 | 4 | Trần Quang Vinh | 2A202603054 | Người D — Gán độc lập lần hai OMS (`w08`, `w11`, `w13`, `w15`, `w17`) và Pose 17 (`w08`, `w13`, `w20`), phối hợp kiểm chéo với Reviewer |
