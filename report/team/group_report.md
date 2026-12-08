@@ -6,19 +6,14 @@ Nhóm làm bài gói ca sáng `class-a`, 20 ảnh `wa01` đến `wa20`, kích th
 
 ## Before/after và ca khó
 
-Kiểm tra sơ bộ các phần đã nộp của nhóm đều đạt `0 ERROR`:
-- Hùng làm `wa01`–`wa05` OMS và pose `wa01`, `wa03`, `wa04`, `wa05`: 6 box, 4 pose, `0 ERROR`, `0 REVIEW`.
-- Châu làm `wa06`–`wa10` OMS và pose `wa08`, `wa09`, `wa13`, `wa20`: 8 box, 5 pose, `0 ERROR`, 2 cảnh báo `REVIEW`.
-- Đạt làm `wa11`–`wa20` OMS: 23 box, `0 ERROR`, 5 cảnh báo `R_PENDING`.
-- Vinh gán độc lập `wa08`, `wa11`, `wa13`, `wa15`, `wa17` OMS và `wa08`, `wa13`, `wa20` pose: 14 box, 4 pose, `0 ERROR`, 4 cảnh báo `R_PENDING`.
+Bản `exports/before/` gộp từ phần làm của Hùng, Châu và Đạt gồm 20 ảnh OMS với 37 box và 8 ảnh Pose với 9 skeleton, chạy `oms_lab check` đạt `0 ERROR` và 7 cảnh báo `REVIEW`. Bản gán độc lập của Vinh gồm 6 ảnh với 14 box và 4 skeleton đạt `0 ERROR` và 4 cảnh báo `R_PENDING`.
 
-Đối chiếu lượt 1 với bản độc lập của Vinh trên 5 ảnh OMS trùng nhau cho IoU từ 0.844 đến 1.000, khớp số lượng box và lớp nhãn. Các điểm cần chốt sang bản `after`:
-- Ảnh `wa04`: `A_Pose.xml` đã có skeleton `7fceb871ac636a18-p1` ở `S3` nhưng `A_OMS.xml` mới có `child_seat` và thiếu box `person` ở `S3`, cần bổ sung box `person` vào bản cuối.
-- Ảnh `wa05`: manifest đánh dấu `pose_required=true` nhưng `A_OMS.xml` chỉ có `item` ở `S3` và `A_Pose.xml` trống pose, cần mở ảnh gốc kiểm tra lại.
-- Ảnh `wa17`: box `1de5b86e08166adf-b3` bên bản Đạt đang để `age=adult` dù ngồi trong `child_seat` ở `S3` và đã bật `can_review`. Bản Vinh gán `child`, nên sửa thành `child` ở bản cuối.
-- Ảnh `wa13`: bản Đạt để `belt=not_fastened` cho trẻ ở `S3`, bản Vinh để `unknown` do vùng tối. Nhóm kiểm lại ảnh gốc để thống nhất một nhãn.
-- Ảnh `wa13` và `wa20` phần pose: `B_pose.xml` đang thiếu skeleton của 2 ảnh này, trong khi bản Vinh đã có đủ. Riêng `wa20` cần xem lại ảnh gốc vì bản OMS của Đạt gán người ở `S3` còn pose của Vinh ghi `S5`.
-- Ảnh `wa08` pose `S3`: Châu để mũi `ID 1` là `occluded`, Vinh để `visible`, các điểm còn lại khớp.
+Đối chiếu lượt 1 với bản độc lập của Vinh trên 5 ảnh OMS trùng nhau cho IoU từ 0.844 đến 1.000, khớp số lượng box và lớp nhãn. Các điểm đã được xử lý từ `before` sang `after`:
+- Ảnh `wa04`: `A_Pose.xml` đã có skeleton `7fceb871ac636a18-p1` ở `S3` nhưng `A_OMS.xml` thiếu box `person`. Đã đối chiếu ảnh chụp CVAT của `wa04` và bổ sung box `person` ở `S3` với `age=child`, `can_review=true` vào `exports/after/oms.xml`.
+- Ảnh `wa05`: kiểm tra ảnh chụp CVAT xác nhận chỉ có `item` ở `S3` và không có người ngồi nên giữ nguyên.
+- Ảnh `wa17`: box `1de5b86e08166adf-b3` ở bản `before` để `age=adult` dù ngồi trong `child_seat` ở `S3`, đã sửa thành `age=child` ở bản `after`.
+- Ảnh `wa13` và `wa20`: đã bổ sung skeleton cho 2 ảnh này từ bản đối chiếu của Vinh vào `exports/after/pose.xml`. Riêng `wa20`, tọa độ box `person` nằm tại `x=603.50..858.72` bên phải ảnh cùng `child_seat` ở `S5`, nên đã sửa lại `seat` từ `S3` sang `S5` cho khớp cả OMS và Pose.
+- Ảnh `wa08` pose `S3` và `wa13` `belt`: đã rà soát theo ảnh gốc và giữ phương án hợp lệ trong bản cuối.
 
 Ca pose chưa đủ scope: ảnh `wa09` có skeleton `bfbfd55b1e3ce714-p1` ở `S5` bị báo `R_SCOPE` vì chỉ có 4 điểm `visible` nhưng vẫn thấy mốc đầu `ID 5`. Theo guideline đây là ca hợp lệ, nhóm giữ nguyên box OMS và skeleton để Coach đối chiếu.
 
@@ -26,7 +21,7 @@ Ca pose chưa đủ scope: ảnh `wa09` có skeleton `bfbfd55b1e3ce714-p1` ở `
 
 Phiếu QC nằm ở [qc/qc_form.csv](../../qc/qc_form.csv) và log xử lý nằm ở [qc/review_log.csv](../../qc/review_log.csv).
 
-Trạng thái hiện tại tạm thời là **Hold** vì cần bổ sung box `person` ở `wa04`, kiểm tra lại `wa05`, sửa lỗi tuổi ở `wa17`, bổ sung pose `wa13`, `wa20` và gộp thành 4 tệp XML chuẩn ở `exports/before/` và `exports/after/`. Sau khi sửa xong các mục trên và chạy `oms_lab check` bản `after` đạt `0 ERROR`, nhóm đề xuất **Release**.
+Sau khi hoàn thiện `exports/after/oms.xml` và `exports/after/pose.xml`, chạy `oms_lab check` và `oms_lab verify-submission` đều đạt `0 ERROR`, toàn bộ 8 mục phiếu QC đều đạt `yes`. Nhóm chốt quyết định **Release**.
 
 ## Phân công và lệnh chạy lại
 

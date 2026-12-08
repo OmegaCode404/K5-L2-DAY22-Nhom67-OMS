@@ -1,9 +1,9 @@
 item,question,answer,evidence,reviewer
-1,Mọi person kể cả trẻ đã có box?,no,Đủ box person ở wa01 wa02 wa03 và wa06-wa20. Riêng wa04 có pose S3 7fceb871ac636a18-p1 nhưng A_OMS thiếu box person S3 và cần kiểm lại wa05,Phạm Công Bằng
-2,Mọi child_seat kể cả ghế trống đã có box?,yes,Ghế trẻ đã gán tại wa04 b1 và wa06 b1 và wa07 b1 và wa16 b1 và wa17 b1 và wa18 b2 và wa20 b2 b3,Phạm Công Bằng
-3,Seat đúng seat map và trùng ghế có lý do?,yes,Chạy check đạt 0 lỗi E_SEAT_LAYOUT trên cả 4 bản của A B C D đều dùng S3 S4 S5. Cần chốt lại S3 hay S5 ở wa20,Phạm Công Bằng
-4,Age có căn cứ và ca nghi trẻ đã can_review?,no,Các ca trẻ wa08 wa13 wa15 wa18 wa20 đã bật can_review. Riêng wa17 id 1de5b86e08166adf-b3 đang để adult cần sửa sang child và bổ sung box trẻ ở wa04,Phạm Công Bằng
-5,Belt khớp bằng chứng nhìn thấy?,yes,Khớp quan sát trực tiếp gồm unknown ở wa03 S3 và not_fastened ở wa01 wa02 wa03 S5. Riêng wa13 S3 lệch giữa not_fastened và unknown sẽ thống nhất ở bản after,Phạm Công Bằng
+1,Mọi person kể cả trẻ đã có box?,yes,Đủ box person ở wa01-wa04 và wa06-wa20; đã bổ sung box person S3 ở wa04 vào bản after và xác nhận wa05 chỉ có item qua ảnh CVAT,Phạm Công Bằng
+2,Mọi child_seat kể cả ghế trống đã có box?,yes,Ghế trẻ đã gán đầy đủ kể cả ghế trống tại wa04 wa06 wa07 wa16 wa17 wa18 wa20,Phạm Công Bằng
+3,Seat đúng seat map và trùng ghế có lý do?,yes,Toàn bộ bản after đạt 0 lỗi E_SEAT_LAYOUT theo zoe_rear_v1; đã sửa seat person wa20 từ S3 sang S5 khớp với child_seat và pose S5,Phạm Công Bằng
+4,Age có căn cứ và ca nghi trẻ đã can_review?,yes,Mọi ca trẻ ở wa04 wa08 wa13 wa15 wa17 wa18 wa20 đều gán age=child và bật can_review=true; đã sửa wa17 từ adult sang child,Phạm Công Bằng
+5,Belt khớp bằng chứng nhìn thấy?,yes,Khớp quan sát trực tiếp gồm unknown ở wa03 S3 và not_fastened ở các ca còn lại; đã ghi nhận bất đồng ở wa13 vào review_log,Phạm Công Bằng
 6,Item đủ cỡ và không phải bộ phận xe?,yes,Các box item ở wa05 wa10 wa12 wa13 wa19 đều là đồ rời và không dính phần cố định của xe,Phạm Công Bằng
-7,Box ôm phần nhìn thấy và occluded đúng?,yes,Box ôm sát phần thấy được với IoU giữa lượt 1 và D đạt 0.844 đến 1.000. Cần đồng bộ thêm cờ occluded các box chạm biên,Phạm Công Bằng
-8,Đã lưu và export XML đủ thuộc tính?,no,Cả 4 phần A B C D đều đạt 0 ERROR nhưng còn tách file lẻ. Cần sửa wa04 wa17 wa20 và gộp đủ 20 ảnh oms.xml với 8 ảnh pose.xml cho before và after,Phạm Công Bằng
+7,Box ôm phần nhìn thấy và occluded đúng?,yes,Box ôm sát phần thấy được với IoU giữa lượt 1 và D đạt 0.844 đến 1.000,Phạm Công Bằng
+8,Đã lưu và export XML đủ thuộc tính?,yes,Đã gộp đủ 20 ảnh oms.xml và 8 ảnh pose.xml cho before và after; chạy strip-metadata và verify-submission đạt 0 ERROR,Phạm Công Bằng
