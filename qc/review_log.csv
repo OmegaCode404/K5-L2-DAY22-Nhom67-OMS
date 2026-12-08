@@ -1,0 +1,10 @@
+image,issue,status,reason,reviewer
+d22_wa08.jpg,R_PENDING box person S3 2e0451039b057f52-b1 bật can_review,confirmed,Trẻ ngồi child_seat tại S3 nên cả B và D đều gán child và bật can_review,Phạm Công Bằng
+d22_wa08.jpg,Pose S3 2e0451039b057f52-p2 lệch điểm ID 1 giữa B occluded và D visible,confirmed,Kiểm lại ảnh gốc để chốt trạng thái điểm mũi ở bản after,Phạm Công Bằng
+d22_wa09.jpg,R_SCOPE pose S5 bfbfd55b1e3ce714-p1 chỉ có 4 điểm visible nhưng có ID 5,confirmed,Ca UNCERTAIN_SCOPE hợp lệ theo guideline nên giữ nguyên skeleton và box OMS,Phạm Công Bằng
+d22_wa13.jpg,R_PENDING box person S3 a227a59d85cedf62-b2 bật can_review và lệch belt giữa C và D,confirmed,Trẻ sơ sinh ở S3 nên giữ can_review và kiểm ảnh chốt lại nhãn belt,Phạm Công Bằng
+d22_wa13.jpg,B_pose.xml chưa có skeleton trong khi bản D đã có a227a59d85cedf62-p1 ở S3,open,Bổ sung skeleton S3 vào exports/after/pose.xml,Phạm Công Bằng
+d22_wa15.jpg,R_PENDING box person S5 74ee075b719f8332-b2 bật can_review,confirmed,Cả C và D đều gán trẻ em tại S5 và bật can_review,Phạm Công Bằng
+d22_wa17.jpg,Box person S3 1de5b86e08166adf-b3 ở bản C để age=adult trong khi bản D là child,open,Bắt buộc sửa thành age=child ở exports/after/oms.xml vì ngồi trong child_seat S3,Phạm Công Bằng
+d22_wa18.jpg,R_PENDING box person S3 a9386ad6dd959ee4-b3 bật can_review,confirmed,Trẻ ngồi child_seat ở S3 nên giữ can_review,Phạm Công Bằng
+d22_wa20.jpg,R_PENDING box person 693a2f20979fcd5f-b1 bật can_review và lệch seat S3 ở C với S5 ở D và B_pose thiếu skeleton,open,Mở ảnh gốc wa20 chốt lại ghế S3 hay S5 rồi bổ sung skeleton vào exports/after/pose.xml,Phạm Công Bằng
