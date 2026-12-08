@@ -25,7 +25,14 @@ Sau khi hoàn thiện `exports/after/oms.xml` và `exports/after/pose.xml`, ch�
 
 ## Phân công và lệnh chạy lại
 
-Danh sách thành viên xem tại [TEAM.md](../../TEAM.md). Các lệnh chạy kiểm tra:
+Danh sách chi tiết xem tại [TEAM.md](../../TEAM.md):
+- Chu Việt Hùng (`2A202603203`): Người A, gán OMS `w01`–`w05` và Pose `w01`, `w03`, `w04`, `w05`.
+- Vũ Minh Châu (`2A202603102`): Người B, gán OMS `w06`–`w10` và Pose `w08`, `w09`, `w13`, `w20`.
+- Bùi Công Đạt (`2A202603068`): Người C, sửa OMS `w11`–`w20` từ prelabel.
+- Trần Quang Vinh (`2A202603054`): Người D, gán độc lập lần hai OMS và Pose.
+- Phạm Công Bằng (`2A202603134`): Người E, Reviewer, chạy script kiểm tra, điền QC và quyết định bàn giao.
+
+Các lệnh chạy kiểm tra:
 
 ```powershell
 python -m oms_lab normalize --input exports/before --manifest work/images.jsonl --out work/before
