@@ -9,7 +9,7 @@
       <overlap>0</overlap>
       <bugtracker></bugtracker>
       <created>2026-12-08 04:08:54.015690+00:00</created>
-      <updated>2026-12-08 04:28:08.505947+00:00</updated>
+      <updated>2026-12-08 05:15:23.674783+00:00</updated>
       <subset>default</subset>
       <start_frame>0</start_frame>
       <stop_frame>4</stop_frame>
@@ -110,7 +110,7 @@ other</values>
         </label>
       </labels>
     </job>
-    <dumped>2026-12-08 04:56:11.335364+00:00</dumped>
+    <dumped>2026-12-08 05:15:33.954527+00:00</dumped>
   </meta>
   <image id="0" name="d22_wa06.jpg" width="960" height="640">
     <box label="child_seat" source="manual" occluded="0" xtl="29.34" ytl="178.58" xbr="395.47" ybr="639.84" z_order="0">
@@ -123,18 +123,18 @@ other</values>
     </box>
   </image>
   <image id="2" name="d22_wa08.jpg" width="960" height="640">
-    <box label="person" source="manual" occluded="0" xtl="528.56" ytl="93.24" xbr="960.00" ybr="639.07" z_order="0">
-      <attribute name="seat">S5</attribute>
-      <attribute name="age">adult</attribute>
+    <box label="person" source="manual" occluded="0" xtl="99.67" ytl="248.11" xbr="359.85" ybr="553.87" z_order="0">
+      <attribute name="seat">S3</attribute>
+      <attribute name="age">child</attribute>
       <attribute name="belt">not_fastened</attribute>
-      <attribute name="can_review">false</attribute>
+      <attribute name="can_review">true</attribute>
     </box>
     <box label="child_seat" source="manual" occluded="0" xtl="132.16" ytl="212.98" xbr="404.11" ybr="632.00" z_order="0">
       <attribute name="seat">S3</attribute>
     </box>
-    <box label="person" source="manual" occluded="0" xtl="99.67" ytl="248.11" xbr="359.85" ybr="553.87" z_order="0">
-      <attribute name="seat">S3</attribute>
-      <attribute name="age">child</attribute>
+    <box label="person" source="manual" occluded="0" xtl="528.56" ytl="93.24" xbr="960.00" ybr="639.07" z_order="0">
+      <attribute name="seat">S5</attribute>
+      <attribute name="age">adult</attribute>
       <attribute name="belt">not_fastened</attribute>
       <attribute name="can_review">false</attribute>
     </box>
@@ -148,11 +148,11 @@ other</values>
     </box>
   </image>
   <image id="4" name="d22_wa10.jpg" width="960" height="640">
-    <box label="item" source="manual" occluded="0" xtl="592.08" ytl="391.04" xbr="764.10" ybr="521.70" z_order="0">
-      <attribute name="seat">S5</attribute>
-    </box>
     <box label="item" source="manual" occluded="0" xtl="150.23" ytl="377.01" xbr="396.23" ybr="550.95" z_order="0">
       <attribute name="seat">S3</attribute>
+    </box>
+    <box label="item" source="manual" occluded="0" xtl="592.08" ytl="391.04" xbr="764.10" ybr="521.70" z_order="0">
+      <attribute name="seat">S5</attribute>
     </box>
   </image>
 </annotations>
